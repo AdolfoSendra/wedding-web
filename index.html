@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuesta Boda M&L</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- PANTALLA DE INICIO CON VIDEO -->
+    <div id="introScreen" class="intro-screen">
+        <video id="introVideo" class="intro-video" preload="auto">
+            <source src="/video/videoinicial.mp4" type="video/mp4">
+            Tu navegador no soporta videos HTML5.
+        </video>
+        
+        <!-- Agrega el audio -->
+        <audio id="musicaFondo" preload="auto">
+            <source src="/musica/musicafondo.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <main>
+        <section class="nombresSeccion">
+            <video src="/video/intro-video-BSNlV4m4.webm" class="videoNombres" autoplay muted loop playsinline></video>
+            
+            <!-- Capa oscura sobre el video -->
+            <div class="video-overlay"></div>
+            
+            <!-- Texto elegante sobre el video (centrado) -->
+           <div class="hero-texto">
+                <h1 class="nombre-misael">Misael</h1>
+                <div class="ampersand-container">
+                    <span class="ampersand-symbol">&</span>
+                </div>
+                <h1 class="nombre-lara">Lara</h1>
+                <p class="fecha-boda">22 · 11 · 2026</p>
+            </div>
+
+            <div class="scroll-indicator">
+                <p class="scroll-text">Confirmar Asistencia</p>
+                <div class="scroll-arrow">
+                    <span></span>
+                </div>
+            </div>
+        </section>
+        <!------------------------------------------------------------------------------------------------->
+        <section class="frase-custom-section">
+            <div class="frase-contenedor">
+                <div class="frase-icono">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5 2 5.41 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.08C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.41 22 8.5c0 3.77-3.4 6.86-8.55 11.54L12 21.35Z" fill="#f8f1e7" stroke="#f8f1e7" stroke-width="1"/>
+                    </svg>
+                </div>
+                
+                <div class="frase-texto">
+                    <p class="frase-principal">
+                        "Diseñamos nuestra historia con tres capas: 
+                        Él en el backend, ella y yo en el frontend, 
+                        y el amor como interfaz. El sistema es simple, 
+                        bonito y eterno. Nos casamos."
+                    </p>
+                </div>
+                
+
+            </div>
+        </section>
+<!------------------------------------------------------------------------------------------------->
+        <section class="calendario">
+            <p id="txtSavethedate" class="fade-in">Save The Date</p>
+            <div class="imgContenedor">
+                <img src="img/calendario can.png" alt="" class="calendariopng fade-in">
+            </div>
+        </section>
+        <!------------------------------------------------------------------------------------------------->
+        <section class="cuentaregresiva">
+            <div class="imgContenedor fade-in">
+                <div class="sobre-contenedor">
+                    <img src="img/paper01.png" class="sobre" alt="Papel de invitación">
+                    
+                    <div class="titulo-sobre">
+                        <p>Faltan</p>
+                    </div>
+
+                    <div class="texto-sobre" id="countdown">
+                        <div class="tiempo-item">
+                            <span id="days">00</span>
+                            <p>Días</p>
+                        </div>
+                        <div class="tiempo-item">
+                            <span id="hours">00</span>
+                            <p>Horas</p>
+                        </div>
+                        <div class="tiempo-item">
+                            <span id="minutes">00</span>
+                            <p>Min</p>
+                        </div>
+                        <div class="tiempo-item">
+                            <span id="seconds">00</span>
+                            <p>Seg</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!------------------------------------------------------------------------------------------------->
+        <section class="ubicacion">
+
+            <p class="tUbicacion fade-item">Ubicación</p>
+
+            <div class="imgContenedor fade-item">
+                <img src="img/clubescapada01.png" alt="" class="imgClub">
+            </div>
+
+            <div class="info-ubicacion fade-item">
+                    <h3 class="nombre-lugar">Escapada Club de Campo</h3>
+                    <p class="direccion">Pontevedra, Buenos Aires</p>
+                    <p class="frase-invitacion">Nos encantaría compartir este momento rodeados de la naturaleza y el afecto de nuestros seres queridos.</p>
+                    <p class="espera">¡Te esperamos para celebrar!</p>
+            </div>
+
+            <a href="https://maps.app.goo.gl/NrdPaENd2svP9G4r6" target="_blank" class="btn-mapa fade-item">Ver en Mapa</a>
+
+        </section>
+        <!------------------------------------------------------------------------------------------------->
+        <section class="dresscodesection">
+            <div class="dresscode-contenedor fade-item">
+                <div class="dresscodeicon">
+                    <img src="img/icono-dresscode.svg" alt="Icono Dress Code">
+                </div>
+
+                <div class="dresscode-info">
+                    <h3 class="tDresscode">Dress Code</h3>
+                    <p class="tipo-etiqueta">Elegante</p>
+                    <p class="detalle-etiqueta">
+                        Queremos que te sientas cómodo y radiante. <br> 
+                        Te sugerimos asistir con vestimenta elegante.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!------------------------------------------------------------------------------------------------->
+        <section class="seccion-imagen-completa">
+            <div class="contenedor-imagen-full fade-item">
+                <img src="img/laramisabb.png" alt="Misael y Lara" class="imagen-full">
+            </div>
+        </section>
+
+        <!------------------------------------------------------------------------------------------------->
+        <section class="regalos-section">
+            <div class="regalos-info">
+
+                <div class="regalo-icon-container">
+                    <img src="img/icono-regalo.svg" alt="Icono Regalo" class="icono-regalo-svg">
+                </div>
+
+                <h3 class="tRegalos">Gesto de Amor</h3>
+                <p class="frase-regalos">
+                    Vuestra presencia es nuestro mejor regalo, pero si deseáis tener un detalle con nosotros, vuestra ayuda para nuestro nuevo hogar será recibida con mucha gratitud. <br>
+                    ¡Gracias por ser parte de nuestra historia!
+                </p>
+
+                <div class="botones-regalo">
+                    <button class="btn-regalo" onclick="abrirModal()">Datos Bancarios</button>
+                    <a href="https://docs.google.com/document/d/1tfxPHr0nnRe1N8l3pIZFrVpMiER1r2t_OjnTnZcpTlg/edit?usp=sharing" target="_blank" class="btn-regalo-outline">Lista de Regalos</a>
+                </div>
+            </div>
+
+            <div id="modalRegalo" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="cerrarModal()">&times;</span>
+                    <h4>Datos para Transferencia</h4>
+                    <div class="datos-bancarios">
+                        <p><span>Titular:</span> Misael Sendra</p>
+                        <p><span>Banco:</span> Galicia</p>
+                        <p><span>CBU:</span> 0070000000000000000000</p>
+                        <p><span>Alias:</span> boda.misael.lara</p>
+                    </div>
+                    <p class="gracias-modal">¡Muchas gracias!</p>
+                </div>
+            </div>
+        </section>
+
+        <!------------------------------------------------------------------------------------------------->
+        <section class="rsvp-section">
+            <div class="rsvp-contenedor">
+                <div class="rsvp-header">
+                    <div class="rsvp-icono">
+                        <img src="img/icono-corazon.svg" alt="Corazón" class="icono-corazon">
+                    </div>
+                    <h2 class="tRSVP">Confirmar Asistencia</h2>
+                    <p class="rsvp-subtitulo">¿Nos acompañas en este día tan especial?</p>
+                    <p class="rsvp-fecha">22 de Noviembre, 2026 - 18:00 hs</p>
+                </div>
+
+                <form id="formRSVP" class="form-rsvp">
+                    <div class="campo-form">
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Ej: María González">
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="email">Correo electrónico *</label>
+                        <input type="email" id="email" name="email" required placeholder="tucorreo@ejemplo.com">
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="telefono">Teléfono (opcional)</label>
+                        <input type="tel" id="telefono" name="telefono" placeholder="11 1234 5678">
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="asistencia">¿Asistirás? *</label>
+                        <select id="asistencia" name="asistencia" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="si">Sí, asistiré felizmente</option>
+                            <option value="no">No, no podré asistir</option>
+                            <option value="talvez">Tal vez, lo confirmaré después</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-form" id="campo-invitados" style="display: none;">
+                        <label for="invitados">¿Cuántos invitados te acompañan? *</label>
+                        <input type="number" id="invitados" name="invitados" min="0" max="10" value="1">
+                        <small>Incluyéndote a ti</small>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="mensaje">Mensaje para los novios (opcional)</label>
+                        <textarea id="mensaje" name="mensaje" rows="3" placeholder="Déjanos un lindo mensaje..."></textarea>
+                    </div>
+
+                    <div class="campo-form">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="musica" name="musica">
+                            ¿Tienes alguna canción que dedicarnos?
+                        </label>
+                        <input type="text" id="cancion" name="cancion" style="display: none;" placeholder="Nombre de la canción y artista">
+                    </div>
+
+                    <button type="submit" class="btn-rsvp">Confirmar Asistencia</button>
+                </form>
+
+                <!-- Mensaje de éxito/error -->
+                <div id="mensajeRSVP" class="mensaje-rsvp" style="display: none;"></div>
+            </div>
+        </section>
+
+        <!-- Lista de confirmados (solo visible para administrador) -->
+        <section class="confirmados-section" id="confirmadosSection" style="display: none;">
+            <div class="confirmados-contenedor">
+                <h3 class="tConfirmados">📋 Confirmaciones Recibidas</h3>
+                <div id="listaConfirmados" class="lista-confirmados"></div>
+                <button class="btn-exportar" onclick="exportarConfirmaciones()">📥 Exportar a CSV</button>
+                <button class="btn-limpiar" onclick="limpiarConfirmaciones()">🗑️ Limpiar todo</button>
+            </div>
+        </section>
+
+        <!------------------------------------------------------------------------------------------------->
+        <footer class="footer-minimal">
+            <div class="footer-minimal-contenedor">
+                
+                <!-- Texto completo (opcional - podés elegir solo uno) -->
+                <p class="footer-frase-minimal">Misael & Lara</p>
+                
+                <!-- Frase corta -->
+                <p class="footer-amor">Y vivieron felices para siempre... ✨</p>
+                
+            </div>
+        </footer>
+
+    </main>
+
+    <script src="app.js"></script>
+    
+</body>
+</html>

@@ -1,0 +1,1279 @@
+*{
+    margin: 0;
+}
+
+@font-face {
+    font-family: 'Edwardian Script';
+    src: url('../fuentes/edwardianscriptitc.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'BodoniModa';
+    src: url('../fuentes/BodoniModa_28pt-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Animaciones de entrada (fade-in) */
+.fade-in, .fade-item, .fade-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease-out, transform 1s ease-out;
+    will-change: opacity, transform;
+}
+
+.fade-in.visible, .fade-item.visible, .fade-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* Pantalla de inicio */
+.intro-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 9999;
+    background-color: black;
+    cursor: pointer;
+}
+
+.intro-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/*-------------------------------------------------------------------------------*/
+/* Sección de nombres con video */
+.nombresSeccion {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.videoNombres {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translateX(-50%) translateY(-50%);
+    object-fit: cover;
+}
+
+/* Capa oscura sobre el video */
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.4) 100%);
+    z-index: 1;
+}
+
+/* Contenedor del texto */
+.hero-texto {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 2;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* Estados iniciales de los textos (ocultos para animar después) */
+.nombre-misael,
+.ampersand-symbol,
+.nombre-lara,
+.fecha-boda,
+.scroll-indicator {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Estados cuando se muestran (con animación) */
+.nombre-misael.visible,
+.ampersand-symbol.visible,
+.nombre-lara.visible,
+.fecha-boda.visible,
+.scroll-indicator.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Estilos de los nombres */
+.nombre-misael,
+.nombre-lara {
+    font-family: 'Edwardian Script', cursive;
+    font-size: 10rem;
+    color: white;
+    margin: 0;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Contenedor del ampersand */
+.ampersand-container {
+    margin: 10px 0;
+}
+
+.ampersand-symbol {
+    font-family: 'Edwardian Script', cursive;
+    font-size: 4rem;
+    color: #e6d2b9;
+    display: inline-block;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: gentlePulse 2s ease-in-out infinite;
+}
+
+/* Fecha */
+.fecha-boda {
+    font-family: 'BodoniModa', serif;
+    font-size: 1.2rem;
+    color: #e6d2b9;
+    letter-spacing: 3px;
+    margin-top: 20px;
+    text-transform: uppercase;
+    font-weight: 300;
+}
+
+/* ===== ESTILOS DE LA FLECHA ===== */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.scroll-text {
+    font-family: 'BodoniModa', serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: white;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.8;
+    font-weight: 300;
+}
+
+.scroll-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.scroll-arrow span {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-bottom: 2px solid white;
+    border-right: 2px solid white;
+    transform: rotate(45deg);
+    animation: scrollArrow 1.5s infinite;
+    opacity: 0;
+}
+
+.scroll-arrow span:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.scroll-arrow span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.scroll-arrow span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes scrollArrow {
+    0% {
+        opacity: 0;
+        transform: rotate(45deg) translate(-5px, -5px);
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+}
+
+.scroll-indicator:hover {
+    cursor: pointer;
+}
+
+.scroll-indicator:hover .scroll-text {
+    opacity: 1;
+    text-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+@keyframes gentlePulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.9;
+    }
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    .nombre-misael,
+    .nombre-lara {
+        font-size: 4rem;
+    }
+    
+    .ampersand-symbol {
+        font-size: 2.5rem;
+    }
+    
+    .fecha-boda {
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+    
+    .scroll-text {
+        font-size: 0.7rem;
+    }
+    
+    .scroll-arrow span {
+        width: 10px;
+        height: 10px;
+    }
+    
+    .scroll-indicator {
+        bottom: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nombre-misael,
+    .nombre-lara {
+        font-size: 3rem;
+    }
+    
+    .ampersand-symbol {
+        font-size: 2rem;
+    }
+    
+    .fecha-boda {
+        font-size: 0.8rem;
+        letter-spacing: 1px;
+    }
+    
+    .scroll-text {
+        font-size: 0.65rem;
+    }
+    
+    .scroll-arrow span {
+        width: 8px;
+        height: 8px;
+    }
+    
+    .scroll-indicator {
+        bottom: 20px;
+    }
+}
+
+/*-------------------------------------------------------------------------------*/
+/* ===== SECCIÓN FRASE PERSONALIZADA ===== */
+.frase-custom-section {
+    background-color: #5c784a;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+.frase-contenedor {
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.frase-icono {
+    margin-bottom: 30px;
+    animation: latidoSuave 2s ease-in-out infinite;
+}
+
+@keyframes latidoSuave {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+
+
+.frase-texto {
+    margin-bottom: 40px;
+}
+
+.frase-principal {
+    font-family: 'BodoniModa', serif;
+    font-size: 1.6rem;
+    line-height: 1.8;
+    color: hsl(30, 33%, 92%);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    position: relative;
+    quotes: "“" "”" "‘" "’";
+}
+
+.frase-principal::before {
+    content: "“";
+    font-size: 4rem;
+    position: absolute;
+    left: -30px;
+    top: -20px;
+    color: #f1f1ed;
+    font-family: serif;
+    opacity: 0.5;
+}
+
+.frase-principal::after {
+    content: "”";
+    font-size: 4rem;
+    position: absolute;
+    right: -30px;
+    bottom: -40px;
+    color: hsl(0, 0%, 93%);
+    font-family: serif;
+    opacity: 0.5;
+}
+
+.frase-firma {
+    margin-top: 20px;
+}
+
+.firma-nombres {
+    font-family: 'Edwardian Script', cursive;
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: 2px;
+    display: inline-block;
+    border-top: 2px solid #797649;
+    padding-top: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .frase-principal {
+        font-size: 1.2rem;
+        line-height: 1.6;
+    }
+    
+    .frase-principal::before {
+        font-size: 2.5rem;
+        left: -15px;
+        top: -15px;
+    }
+    
+    .frase-principal::after {
+        font-size: 2.5rem;
+        right: -15px;
+        bottom: -25px;
+    }
+    
+    .firma-nombres {
+        font-size: 1.8rem;
+    }
+    
+    .frase-custom-section {
+        padding: 50px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .frase-principal {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+    
+    .frase-principal::before {
+        font-size: 2rem;
+        left: -10px;
+        top: -10px;
+    }
+    
+    .frase-principal::after {
+        font-size: 2rem;
+        right: -10px;
+        bottom: -20px;
+    }
+    
+    .firma-nombres {
+        font-size: 1.5rem;
+    }
+}
+
+
+
+
+/*-------------------------------------------------------------------------------*/
+.calendario {
+    background-color: #f2eee5;
+    min-height: 80vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px;
+    box-sizing: border-box;
+}
+
+#txtSavethedate {
+    color: #78754a;
+    font-size: 5rem;
+    text-align: center;
+    font-family: 'Edwardian Script', cursive;
+    margin-bottom: 40px;
+}
+
+.calendariopng {
+    width: 350px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.imgContenedor {
+    width: 100%;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #txtSavethedate {
+        font-size: 3.5rem;
+        margin-bottom: 30px;
+    }
+    
+    .calendariopng {
+        width: 250px;
+    }
+    
+    .calendario {
+        min-height: 60vh;
+        padding: 60px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    #txtSavethedate {
+        font-size: 4rem;
+        margin-bottom: 25px;
+    }
+    
+    .calendariopng {
+        width: 300px;
+    }
+    
+    .calendario {
+        min-height: 50vh;
+        padding: 40px 20px;
+    }
+}
+/*-------------------------------------------------------------------------------*/
+.cuentaregresiva {
+    background-image: url('img/fondoregresiva.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    width: 100%;
+    margin-top: 0%; /* Aseguramos que no haya separación entre secciones */
+
+/* Flexbox controla todo el centrado */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centra el bloque entero verticalmente si sobra espacio */
+    padding: 50px 20px;      /* Espacio interno para que no toque los bordes del celu */
+    box-sizing: border-box;  /* Fundamental para que el padding no sume ancho */
+}
+
+/* --- ESTILOS CLAVE PARA SUPERPONER --- */
+
+/* 1. El contenedor de la imagen y el texto */
+.sobre-contenedor {
+    position: relative; /* Crea el contexto de posicionamiento para los hijos */
+    display: inline-block; /* Se ajusta al tamaño de la imagen */
+}
+
+/* 2. La imagen del papel (se mantiene el tamaño) */
+.sobre {
+    display: block; /* Saca el espacio en blanco de abajo */
+    width: 400px; /* Tamaño fijo como en tu código original */
+    height: auto; /* Mantiene proporción */
+    pointer-events: none; /* Opcional: para que no se pueda interactuar con la img */
+}
+
+/* 3. El bloque de texto encima de la imagen */
+.titulo-sobre {
+    position: absolute; /* Se posiciona con respecto a .sobre-contenedor */
+    top: 30%;           /* Empieza en la mitad vertical */
+    left: 50%;          /* Empieza en la mitad horizontal */
+    transform: translate(-50%, -50%); /* Se auto-centra exactamente */
+    
+    width: 80%; /* Opcional: para que no toque los bordes del papel */
+    text-align: center; /* Centra el texto por línea */
+    
+    /* Estilos de ejemplo para el texto */
+    color: #333;
+    font-size: 2.5rem;
+    font-family: 'Edwardian Script'; /* Usá tu fuente aquí */
+}
+
+.texto-sobre{
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 80%; /* Opcional: para que no toque los bordes del papel */
+    text-align: center; /* Centra el texto por línea */
+
+    /* Estilos de ejemplo para el texto */
+    color: #333;
+    font-size: 1.7rem;
+    font-family: 'BodoniModa'; /* Usá tu fuente aquí */
+}
+
+.tiempo-item {
+    text-align: center;
+}
+
+.tiempo-item span {
+    display: block;
+    font-size: 2rem; /* Tamaño de los números */
+    font-weight: bold;
+    color: #5c784a; /* El color verde/oliva que venías usando */
+}
+
+.tiempo-item p {
+    font-size: 0.8rem;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/*-------------------------------------------------------------------------------*/
+
+.ubicacion {
+    background-color: #5c7949;
+    min-height: 100vh;
+    width: 100%;
+    /* Flexbox controla todo el centrado */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; /* Centra el bloque entero verticalmente si sobra espacio */
+    padding: 50px 20px;      /* Espacio interno para que no toque los bordes del celu */
+    box-sizing: border-box;  /* Fundamental para que el padding no sume ancho */
+}
+
+.tUbicacion {
+    color: white;
+    font-size: 4rem;
+    font-family: 'Edwardian Script';
+    margin-bottom: 20px; /* Solo margen abajo para separar de la foto */
+    text-align: center;
+}
+
+.imgContenedor {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    justify-content: center;
+}
+
+.imgClub {
+    width: 100%; /* Toma el ancho del contenedor (max 500px) */
+    height: auto;
+    display: block;
+}
+
+.info-ubicacion {
+    max-width: 400px;
+    margin: 30px 0; /* Margen arriba y abajo para separar de imagen y botón */
+    text-align: center;
+    /* Quitamos el padding de 60px que tenías acá porque rompía el espacio */
+}
+
+.nombre-lugar {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.direccion {
+    font-style: italic;
+    font-size: 1.1rem;
+    opacity: 0.9;
+    color: white;
+}
+
+.frase-invitacion {
+    font-size: 1rem;
+    line-height: 1.5;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 15px 0;
+    margin: 20px 0;
+    color: white;
+}
+
+.espera {
+    font-family: 'Edwardian Script', cursive;
+    font-size: 2.8rem;
+    color: white;
+}
+
+.btn-mapa {
+    text-decoration: none;
+    color: #5c784a;
+    background-color: white;
+    padding: 12px 35px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btn-mapa:hover {
+    transform: scale(1.05);
+}
+/*-------------------------------------------------------------------------------*/
+
+.dresscodesection {
+    background-color: #f8f1e8; /* Fondo blanco para que resalte después del verde */
+    min-height: 40vh;         /* No necesita ser tan alta como las otras */
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px;
+    box-sizing: border-box;
+}
+
+.dresscode-contenedor {
+    text-align: center;
+    max-width: 500px;
+}
+
+.dresscodeicon img {
+    width: 60px;   /* Tamaño del ícono */
+    height: auto;
+    margin-bottom: 20px;
+    /* Si querés cambiarle el color al SVG desde CSS usá el filtro: */
+    
+}
+
+.tDresscode {
+    font-family: 'Playfair Display', serif;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #5c784a; /* Volvemos al verde oliva para el texto */
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.tipo-etiqueta {
+    font-family: 'Edwardian Script', cursive;
+    font-size: 3rem;
+    color: #333;
+    margin: 10px 0;
+}
+
+.detalle-etiqueta {
+    font-size: 1rem;
+    color: #666;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+/*-------------------------------------------------------------------------------*/
+/* ===== SECCIÓN IMAGEN COMPLETA ===== */
+.seccion-imagen-completa {
+    background-color: #f8f1e8; 
+    width: 100%;
+    height: 100vh; /* Ocupa toda la altura de la pantalla */
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 30px;
+}
+
+.contenedor-imagen-full {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.imagen-full {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* La imagen cubre todo sin deformarse */
+    object-position: center; /* Centra la imagen */
+    display: block;
+}
+
+/* Si quieres superponer texto sobre la imagen */
+.texto-sobre-imagen {
+    position: absolute;
+    bottom: 15%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 2;
+}
+
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .seccion-imagen-completa {
+        height: 70vh; /* Un poco más pequeña en móviles */
+    }
+}
+
+@media (max-width: 480px) {
+    .seccion-imagen-completa {
+        height: 40vh;
+    }
+}
+
+/*-------------------------------------------------------------------------------*/
+
+/* --- Sección General --- */
+.regalos-section {
+    background-color: #f9f9f7;
+    padding: 50px 20px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+}
+
+.regalos-info {
+    max-width: 600px;
+    width: 100%;
+}
+
+/* --- Foto de los Novios --- */
+.fotonuestra01 {
+    width: 50%;
+    height: 30%;
+    margin-bottom: 30px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.fotonuestra01 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Para que la foto no se deforme */
+}
+
+/* --- Icono Animado --- */
+.regalo-icon-container {
+    margin-bottom: 20px;
+}
+
+.icono-regalo-svg {
+    width: 60px;
+    height: auto;
+    animation: pulsoRegalo 2s ease-in-out infinite;
+}
+
+
+
+/* --- Textos --- */
+.tRegalos {
+    font-family: 'Playfair Display', serif;
+    color: #5c784a;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.frase-regalos {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+/* --- Botones --- */
+.botones-regalo {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-regalo {
+    background-color: #5c784a;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-regalo-outline {
+    background-color: transparent;
+    color: #5c784a;
+    padding: 15px 30px;
+    border: 2px solid #5c784a;
+    border-radius: 50px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.btn-regalo:hover, .btn-regalo-outline:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* --- MODAL (Responsivo) --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 9999;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+    align-items: center; /* Centrado vertical */
+    justify-content: center; /* Centrado horizontal */
+}
+
+.modal-content {
+    background-color: white;
+    padding: 40px 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    text-align: center;
+}
+
+.close {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 25px;
+    color: #aaa;
+    cursor: pointer;
+}
+
+.datos-bancarios {
+    text-align: left;
+    background: #f8f8f6;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 25px 0;
+}
+
+.datos-bancarios p {
+    margin: 10px 0;
+    font-size: 1rem;
+    color: #444;
+}
+
+.datos-bancarios span {
+    font-weight: bold;
+    color: #797649;
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+/*-------------------------------------------------------------------------------*/
+/* SECCIÓN RSVP - Confirmación de Asistencia */
+.rsvp-section {
+    background: linear-gradient(135deg, #f9f9f7 0%, #f0ece1 100%);
+    padding: 80px 20px;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid #e6d2b9;
+    border-bottom: 1px solid #e6d2b9;
+}
+
+.rsvp-contenedor {
+    max-width: 600px;
+    width: 100%;
+    background: white;
+    border-radius: 30px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.rsvp-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.rsvp-icono {
+    margin-bottom: 20px;
+}
+
+.icono-corazon {
+    width: 50px;
+    height: auto;
+    animation: latido 1.5s ease-in-out infinite;
+}
+
+@keyframes latido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.tRSVP {
+    font-family: 'Edwardian Script', cursive;
+    color: #5c784a;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+}
+
+.rsvp-subtitulo {
+    font-family: 'Playfair Display', serif;
+    color: #666;
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.rsvp-fecha {
+    color: #5c784a;
+    font-weight: bold;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+/* Estilos del formulario */
+.form-rsvp {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.campo-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo-form label {
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.campo-form input,
+.campo-form select,
+.campo-form textarea {
+    padding: 12px 15px;
+    border: 2px solid #e6d2b9;
+    border-radius: 12px;
+    font-family: 'BodoniModa', serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.campo-form input:focus,
+.campo-form select:focus,
+.campo-form textarea:focus {
+    outline: none;
+    border-color: #5c784a;
+    box-shadow: 0 0 0 3px rgba(121, 118, 73, 0.1);
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-weight: normal !important;
+}
+
+.checkbox-label input {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.btn-rsvp {
+    background-color: #5c784a;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.btn-rsvp:hover {
+    background-color: #5c7949;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.mensaje-rsvp {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.mensaje-rsvp.exito {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.mensaje-rsvp.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Sección de confirmados (admin) */
+.confirmados-section {
+    background-color: #f0ece1;
+    padding: 60px 20px;
+}
+
+.confirmados-contenedor {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.tConfirmados {
+    font-family: 'Playfair Display', serif;
+    color: #797649;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 1.8rem;
+}
+
+.lista-confirmados {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 30px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.card-confirmado {
+    background: #f9f9f7;
+    border-left: 4px solid #797649;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.info-confirmado h4 {
+    margin: 0 0 5px 0;
+    color: #333;
+}
+
+.info-confirmado p {
+    margin: 3px 0;
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.estado-confirmado {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.estado-si { background: #d4edda; color: #155724; }
+.estado-no { background: #f8d7da; color: #721c24; }
+.estado-talvez { background: #fff3cd; color: #856404; }
+
+.btn-exportar, .btn-limpiar {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-exportar {
+    background-color: #5c7949;
+    color: white;
+}
+
+.btn-limpiar {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-exportar:hover, .btn-limpiar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card-confirmado {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .tRSVP {
+        font-size: 2.5rem;
+    }
+    
+    .rsvp-contenedor {
+        padding: 25px 20px;
+    }
+}
+
+
+/*-------------------------------------------------------------------------------*/
+/* FOOTER MINIMALISTA */
+.footer-minimal {
+    background: linear-gradient(to bottom, #f9f9f7 0%, #f0ece1 100%);
+    padding: 60px 20px 40px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.footer-minimal-contenedor {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Línea decorativa */
+.footer-linea {
+    width: 60px;
+    height: 2px;
+    background: #797649;
+    margin: 0 auto 40px auto;
+    opacity: 0.5;
+}
+
+/* Nombre completo */
+.footer-frase-minimal {
+    font-family: 'Edwardian Script', cursive;
+    font-size: 2.5rem;
+    color: #5c784a;
+    margin: 10px 0 25px 0;
+    letter-spacing: 2px;
+}
+
+/* Frase romántica */
+.footer-amor {
+    font-family: 'BodoniModa', serif;
+    font-size: 0.95rem;
+    color: #999;
+    font-style: italic;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+/* Año */
+.footer-año {
+    font-family: 'BodoniModa', serif;
+    font-size: 0.8rem;
+    color: #bbb;
+    letter-spacing: 2px;
+}
+
+/* Animación suave al hover */
+.footer-nombres:hover {
+    animation: suaveLatido 0.5s ease-in-out;
+}
+
+@keyframes suaveLatido {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .footer-nombres {
+        font-size: 3rem;
+    }
+    
+    .nombre-m, .nombre-l {
+        font-size: 3rem;
+    }
+    
+    .ampersand {
+        font-size: 2.5rem;
+        margin: 0 10px;
+    }
+    
+    .footer-frase-minimal {
+        font-size: 2rem;
+    }
+}
